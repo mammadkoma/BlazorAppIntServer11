@@ -1,9 +1,10 @@
 ﻿@inherits LayoutComponentBase
 
-<MudThemeProvider />
-<MudPopoverProvider />
-<MudDialogProvider />
-<MudSnackbarProvider />
+<MudRTLProvider RightToLeft="true">
+    <MudThemeProvider Theme="AppTheme" />
+    <MudPopoverProvider />
+    <MudDialogProvider />
+    <MudSnackbarProvider />
 
 <div class="page">
     <div class="sidebar">
@@ -26,3 +27,12 @@
     <a href="." class="reload">Reload</a>
     <span class="dismiss">🗙</span>
 </div>
+
+</MudRTLProvider>
+
+@code {
+    public static MudTheme AppTheme = new MudTheme
+    {
+        // PaletteLight = new PaletteLight { Primary = "#1e6060" }
+    };
+}

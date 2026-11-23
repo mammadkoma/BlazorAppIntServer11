@@ -1,2 +1,9 @@
-﻿global using BlazorAppIntServer11.Components;
+﻿global using BlazorAppIntServer11.Common;
+global using BlazorAppIntServer11.Components;
+global using BlazorAppIntServer11.Configs;
+global using BlazorAppIntServer11.Data;
+global using BlazorAppIntServer11.Data.Entities;
+global using Microsoft.AspNetCore.Identity;
+global using Microsoft.EntityFrameworkCore;
 global using MudBlazor.Services;
+global using System.ComponentModel.DataAnnotations;

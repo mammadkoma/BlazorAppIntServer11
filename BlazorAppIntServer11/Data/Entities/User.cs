@@ -5,7 +5,7 @@ namespace BlazorAppIntServer11.Data.Entities;
 
 public partial class User
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     public string FullName { get; set; } = null!;
 

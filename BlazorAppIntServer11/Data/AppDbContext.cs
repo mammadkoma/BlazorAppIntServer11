@@ -18,8 +18,13 @@ public partial class AppDbContext : DbContext
     {
         modelBuilder.Entity<User>(entity =>
         {
+            entity.HasKey(e => e.Id).HasName("PK_Userr");
+
             entity.ToTable("User");
 
+            entity.HasIndex(e => e.Email, "IX_Userr").IsUnique();
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Email)
                 .HasMaxLength(50)
                 .IsUnicode(false);

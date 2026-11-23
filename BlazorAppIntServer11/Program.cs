@@ -2,6 +2,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Services to the container.
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddMudServices();
+builder.Services.AddDataBase(builder.Configuration.GetConnectionString("CS")!); // db
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>(); // Password Hasher
+builder.Services.RegisterServices(); // Services
 var app = builder.Build();
 
 // HTTP request pipeline.
