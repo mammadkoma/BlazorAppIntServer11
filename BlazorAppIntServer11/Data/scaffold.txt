@@ -1,0 +1,19 @@
+﻿dotnet ef dbcontext scaffold "Data Source=.\SQLEXPRESS;Initial Catalog=BlazorAppIntServer11;Integrated Security=True;Connect Timeout=60;Encrypt=False;Trust Server Certificate=True;Application Intent=ReadWrite;Multi Subnet Failover=False" Microsoft.EntityFrameworkCore.SqlServer --no-onconfiguring -o Data/Entities --context-dir Data -c AppDbContext -f
+
+dotnet ef dbcontext scaffold "Server=193.141.65.146,2019;Database=hyperpak_sqldb;User Id=SqlServerAdminUser;Password=o7SA7^jr2h&uvpBj;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer --no-onconfiguring -o Data/Entities --context-dir Data -c AppDbContext -f
+
+dotnet tool update --global dotnet-ef       *** این درسته ***
+dotnet tool uninstall dotnet-ef
+dotnet tool install --global dotnet-ef
+
+return await appDbContext.Users.Where(u => u.Id == httpContextAccessor.GetUserId())
+    .ExecuteUpdateAsync(u =>
+    u.SetProperty(x => x.FullName, vm.FullName)
+     .SetProperty(x => x.UpdateDate, DateTime.Now));
+
+public async Task<int> Edit(OrderEditVm vm)
+{
+    return await appDbContext.Orders
+        .Where(x => x.Id == vm.Id)
+        .ExecuteUpdateAsync(x => x.SetProperty(x => x.OrderStatusId, vm.OrderStatusId));
+}
