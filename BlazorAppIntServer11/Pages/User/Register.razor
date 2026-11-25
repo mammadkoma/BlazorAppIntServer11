@@ -1,12 +1,10 @@
 ﻿@page "/Register"
-@inject ISnackbar Snackbar
 
 <PageTitle>ثبت نام</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Small" Class="mt-10">
     <MudPaper Elevation="3" Class="pa-6">
-        <MudText Typo="Typo.h5" Align="Align.Center"
-                 Class="mb-6">
+        <MudText Typo="Typo.h5" Align="Align.Center" Class="mb-6">
             ثبت نام
         </MudText>
         <EditForm Model="_model" OnValidSubmit="RegisterAsync">

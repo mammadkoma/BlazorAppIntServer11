@@ -1,3 +1,11 @@
+* {
+    font-family: 'yekanbakhfanum-regular' !important;
+    font-size: 16px;
+}
+@font-face {
+    font-family: 'yekanbakhfanum-regular';
+    src: url('../yekanbakhfanum-regular.ttf') format('truetype');
+}
 /*html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
