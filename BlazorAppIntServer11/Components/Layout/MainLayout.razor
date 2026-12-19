@@ -1,38 +1,178 @@
-﻿@inherits LayoutComponentBase
+﻿
+@inherits LayoutComponentBase
 
-<MudRTLProvider RightToLeft="true">
-    <MudThemeProvider Theme="AppTheme" />
-    <MudPopoverProvider />
-    <MudDialogProvider />
-    <MudSnackbarProvider />
+@using Microsoft.AspNetCore.Components.Authorization
 
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
+<MudThemeProvider Theme="@_theme" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
 
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
+<MudLayout Style="direction:rtl">
+
+    <!-- Navbar -->
+    <MudAppBar Elevation="1" Color="Color.Primary">
+
+        <!-- Mobile Menu Button -->
+        <div class="mobile-nav">
+            <MudIconButton Icon="@Icons.Material.Filled.Menu"
+                           Color="Color.Inherit"
+                           OnClick="@ToggleDrawer" />
         </div>
 
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
-</div>
+        <!-- Logo -->
+        <MudText Typo="Typo.h6" Class="font-weight-bold">
+            My Website
+        </MudText>
 
-<div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">🗙</span>
-</div>
+        <MudSpacer />
 
-</MudRTLProvider>
+        <!-- Desktop Menu -->
+        <div class="desktop-nav">
+
+            <MudButton Href="/"
+                       Color="Color.Inherit"
+                       StartIcon="@Icons.Material.Filled.Home">
+                صفحه اصلی
+            </MudButton>
+
+            <MudButton Href="/about"
+                       Color="Color.Inherit">
+                درباره ما
+            </MudButton>
+
+            <MudButton Href="/contact"
+                       Color="Color.Inherit">
+                تماس با ما
+            </MudButton>
+
+
+                    <MudMenu Dense="true"
+                             AnchorOrigin="Origin.BottomRight"
+                             TransformOrigin="Origin.TopRight">
+
+                            @* <MudButton Color="Color.Inherit"
+                                       StartIcon="@Icons.Material.Filled.AccountCircle">
+                                @auth.User.Identity?.Name
+                            </MudButton> *@
+
+                        <ChildContent>
+
+                            <AuthorizeView Roles="Admin">
+                                <Authorized>
+                                    <MudMenuItem Href="/admin"
+                                                 Icon="@Icons.Material.Filled.AdminPanelSettings">
+                                        مدیریت
+                                    </MudMenuItem>
+                                </Authorized>
+                            </AuthorizeView>
+
+                            <MudDivider />
+
+                            <MudMenuItem Href="/logout"
+                                         Icon="@Icons.Material.Filled.Logout">
+                                خروج
+                            </MudMenuItem>
+
+                        </ChildContent>
+
+                    </MudMenu>
+
+
+                    <MudButton Href="/login"
+                               Color="Color.Inherit"
+                               StartIcon="@Icons.Material.Filled.Login">
+                        ورود
+                    </MudButton>
+
+                    <MudButton Href="/register"
+                               Variant="Variant.Outlined"
+                               Color="Color.Inherit">
+                        ثبت نام
+                    </MudButton>
+
+
+        </div>
+
+    </MudAppBar>
+
+    <!-- Mobile Drawer -->
+    <MudDrawer @bind-Open="_drawerOpen"
+               Anchor="Anchor.End"
+               Variant="DrawerVariant.Temporary"
+               Elevation="4"
+               Width="260px">
+
+        <MudNavMenu>
+
+            <MudNavLink Href="/"
+                        Match="NavLinkMatch.All"
+                        Icon="@Icons.Material.Filled.Home">
+                صفحه اصلی
+            </MudNavLink>
+
+            <MudNavLink Href="/about"
+                        Icon="@Icons.Material.Filled.Info">
+                درباره ما
+            </MudNavLink>
+
+            <MudNavLink Href="/contact"
+                        Icon="@Icons.Material.Filled.ContactMail">
+                تماس با ما
+            </MudNavLink>
+
+            <MudDivider Class="my-2" />
+
+                            <MudNavLink Href="/admin"
+                                        Icon="@Icons.Material.Filled.AdminPanelSettings">
+                                مدیریت
+                            </MudNavLink>
+
+                    <MudNavLink Href="/logout"
+                                Icon="@Icons.Material.Filled.Logout">
+                        خروج
+                    </MudNavLink>
+
+
+                    <MudNavLink Href="/login"
+                                Icon="@Icons.Material.Filled.Login">
+                        ورود
+                    </MudNavLink>
+
+                    <MudNavLink Href="/register"
+                                Icon="@Icons.Material.Filled.PersonAdd">
+                        ثبت نام
+                    </MudNavLink>
+
+        </MudNavMenu>
+
+    </MudDrawer>
+
+    <!-- Page Content -->
+    <MudMainContent>
+        @Body
+    </MudMainContent>
+
+</MudLayout>
 
 @code {
-    public static MudTheme AppTheme = new MudTheme
+
+    private bool _drawerOpen;
+
+    private void ToggleDrawer()
     {
-        // PaletteLight = new PaletteLight { Primary = "#1e6060" }
+        _drawerOpen = !_drawerOpen;
+    }
+
+    private readonly MudTheme _theme = new()
+    {
+        PaletteLight = new PaletteLight
+        {
+            Primary = "#1e6060",
+            // Secondary = "#fecc00",
+            // AppbarBackground = "#1e6060",
+            // AppbarText = "#ffffff",
+            // Background = "#ffffff"
+        }
     };
 }

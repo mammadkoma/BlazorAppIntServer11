@@ -6,6 +6,9 @@
     font-family: 'yekanbakhfanum-regular';
     src: url('../yekanbakhfanum-regular.ttf') format('truetype');
 }
+h1:focus {
+    outline: none;
+}
 /*html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
