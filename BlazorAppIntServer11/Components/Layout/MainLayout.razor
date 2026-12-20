@@ -18,18 +18,18 @@
 
         <MudSpacer />
 
-        @* لینک‌های سمت چپ - دسکتاپ *@
+        @* لینک‌ های سمت چپ - دسکتاپ *@
         <div class="d-none d-md-flex gap-3">
-            <MudButton Href="/" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Home">
+            <MudButton Href="/" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Home" Style="@(IsActive("/", true) ? "color:#32eb32" : "")">
                 صفحه اصلی
             </MudButton>
-            <MudButton Href="/AboutUs" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Info">
+            <MudButton Href="/AboutUs" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Info" Class="@(IsActive("/AboutUs") ? "active" : "")" Style="@(IsActive("/AboutUs") ? "color:#32eb32" : "")">
                 درباره ما
             </MudButton>
-            <MudButton Href="/ContactUs" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.ContactMail">
+            <MudButton Href="/ContactUs" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.ContactMail" Class="@(IsActive("/ContactUs") ? "active" : "")" Style="@(IsActive("/ContactUs") ? "color:#32eb32" : "")">
                 تماس با ما
             </MudButton>
-            <MudButton Href="/Products" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Store">
+            <MudButton Href="/Products" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Store" Style="@(IsActive("/Products") ? "color:#32eb32" : "")">
                 محصولات
             </MudButton>
         </div>
@@ -65,11 +65,30 @@
 
 @code {
     private bool _drawerOpen;
+    private string _currentPath = "/";
     private readonly MudTheme _theme = new()
     {
         PaletteLight = new PaletteLight
         {
-            Primary = "#1e6060"
+            // Primary = "#1e6060"
         }
     };
+    
+    private bool IsActive(string href, bool exact = false)
+    {
+        var relative = navigationManager.ToBaseRelativePath(navigationManager.Uri);
+        if (string.IsNullOrEmpty(relative))
+            relative = "/";
+        else
+            relative = relative.Split('?')[0];
+
+        href = href.StartsWith("/") ? href.Substring(1) : href;
+        if (string.IsNullOrEmpty(href))
+            href = "/";
+
+        if (exact)
+            return string.Equals(relative, href, StringComparison.OrdinalIgnoreCase);
+
+        return relative.StartsWith(href.TrimStart('/'), StringComparison.OrdinalIgnoreCase);
+    }
 }
