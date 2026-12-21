@@ -20,16 +20,35 @@
 
         @* لینک‌ های سمت چپ - دسکتاپ *@
         <div class="d-none d-md-flex gap-3">
-            <MudButton Href="/" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Home" Style="@(IsActive("/", true) ? "color:#32eb32" : "")">
+            <MudButton Href="/" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Home" Style="@(IsActive("/", true) ? Constants.ActiveStyle : Constants.ButtonPadding)">
                 صفحه اصلی
             </MudButton>
-            <MudButton Href="/AboutUs" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Info" Class="@(IsActive("/AboutUs") ? "active" : "")" Style="@(IsActive("/AboutUs") ? "color:#32eb32" : "")">
+            <MudButton Href="/AboutUs" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Info" Style="@(IsActive("/AboutUs") ? Constants.ActiveStyle : Constants.ButtonPadding)">
                 درباره ما
             </MudButton>
-            <MudButton Href="/ContactUs" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.ContactMail" Class="@(IsActive("/ContactUs") ? "active" : "")" Style="@(IsActive("/ContactUs") ? "color:#32eb32" : "")">
+            <MudButton Href="/ContactUs" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.ContactMail" Style="@(IsActive("/ContactUs") ? Constants.ActiveStyle : Constants.ButtonPadding)">
                 تماس با ما
             </MudButton>
-            <MudButton Href="/Products" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Store" Style="@(IsActive("/Products") ? "color:#32eb32" : "")">
+            <AuthorizeView>
+                <NotAuthorized>
+                    <MudButton Href="/Register" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.PersonAdd" Style="@(IsActive("/Register") ? Constants.ActiveStyle : Constants.ButtonPadding)">
+                        ثبت نام
+                    </MudButton>
+                    <MudButton Href="/Login" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Login" Style="@(IsActive("/Login") ? Constants.ActiveStyle : Constants.ButtonPadding)">
+                        ورود
+                    </MudButton>
+                </NotAuthorized>
+                <Authorized Context="authState">
+                    <MudText Class="d-flex align-center">@authState.User.Identity?.Name</MudText>
+                    <form method="post" action="/auth/logout" class="d-inline">
+                        <AntiforgeryToken />
+                        <MudButton ButtonType="ButtonType.Submit" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Logout">
+                            خروج
+                        </MudButton>
+                    </form>
+                </Authorized>
+            </AuthorizeView>
+            <MudButton Href="/Products" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Store" Style="@(IsActive("/Products") ? Constants.ActiveStyle : Constants.ButtonPadding)">
                 محصولات
             </MudButton>
         </div>
@@ -65,7 +84,6 @@
 
 @code {
     private bool _drawerOpen;
-    private string _currentPath = "/";
     private readonly MudTheme _theme = new()
     {
         PaletteLight = new PaletteLight
@@ -81,14 +99,11 @@
             relative = "/";
         else
             relative = relative.Split('?')[0];
-
         href = href.StartsWith("/") ? href.Substring(1) : href;
         if (string.IsNullOrEmpty(href))
             href = "/";
-
         if (exact)
             return string.Equals(relative, href, StringComparison.OrdinalIgnoreCase);
-
         return relative.StartsWith(href.TrimStart('/'), StringComparison.OrdinalIgnoreCase);
     }
 }

@@ -22,4 +22,7 @@ public class Constants
     public const string UserTokenIdClaim = "i";
     public const string UserIdClaim = "ui";
     public const string RoleClaim = "r";
+
+    public const string ActiveStyle = "color:#32eb32;padding-right:15px;padding-left:12px";
+    public const string ButtonPadding = "padding-right:15px;padding-left:12px";
 }

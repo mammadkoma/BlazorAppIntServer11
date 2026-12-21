@@ -7,8 +7,8 @@ public class UserService(IDbContextFactory<AppDbContext> contextFactory, IPasswo
         await using var context = await contextFactory.CreateDbContextAsync();
         var email = model.Email.Trim().ToLowerInvariant();
         var emailExists = await context.Users.AnyAsync(x => x.Email == email);
-        //if (emailExists)
-        //    throw new AppException("این ایمیل قبلا ثبت نام شده است");
+        if (emailExists)
+            return Guid.Empty;
         var user = new User
         {
             Id = Guid.NewGuid(),
@@ -20,5 +20,20 @@ public class UserService(IDbContextFactory<AppDbContext> contextFactory, IPasswo
         context.Users.Add(user);
         await context.SaveChangesAsync();
         return user.Id;
+    }
+
+    public async Task<User?> AuthenticateAsync(string email, string password)
+    {
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrEmpty(password))
+            return null;
+
+        await using var context = await contextFactory.CreateDbContextAsync();
+        var normalizedEmail = email.Trim().ToLowerInvariant();
+        var user = await context.Users.SingleOrDefaultAsync(x => x.Email == normalizedEmail);
+        if (user is null)
+            return null;
+
+        var result = passwordHasher.VerifyHashedPassword(user, user.PasswordHash, password);
+        return result == PasswordVerificationResult.Failed ? null : user;
     }
 }
