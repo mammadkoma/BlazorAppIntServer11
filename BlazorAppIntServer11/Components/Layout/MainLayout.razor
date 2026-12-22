@@ -4,7 +4,9 @@
     <MudThemeProvider Theme="_theme" />
     <MudPopoverProvider />
     <MudDialogProvider />
-    <MudSnackbarProvider />
+    <MudSnackbarProvider SnackbarOrigin="Origin.BottomRight"
+                         VisibleStateDuration="5000"
+                         MaxDisplayedSnackbars="3" />
 
     <MudLayout Class="mt-8">
         <MudAppBar Class="px-md-5">
@@ -70,6 +72,21 @@
                 <MudNavLink Href="/ContactUs" Icon="@Icons.Material.Filled.ContactMail">
                     تماس با ما
                 </MudNavLink>
+                <AuthorizeView>
+                    <NotAuthorized>
+                        <MudNavLink Href="/Register" Icon="@Icons.Material.Filled.PersonAdd">
+                            ثبت نام
+                        </MudNavLink>
+                        <MudNavLink Href="/Login" Icon="@Icons.Material.Filled.Login">
+                            ورود
+                        </MudNavLink>
+                    </NotAuthorized>
+                    <Authorized Context="authState">
+                        <MudNavLink Href="/Logout" Icon="@Icons.Material.Filled.Logout">
+                            خروج
+                        </MudNavLink>
+                    </Authorized>
+                </AuthorizeView>
                 <MudNavLink Href="/Products" Icon="@Icons.Material.Filled.Store">
                     محصولات
                 </MudNavLink>

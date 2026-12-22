@@ -6,10 +6,10 @@ public class Constants
     public const string RequireMsg = "الزامی است";
     public const string MinLengthMsg = "باید دارای طول بیشتر از {1} باشد";
     public const string MaxLengthMsg = "باید دارای طول کمتر از {1} باشد";
-    public const string LengthMsg = "باید دارای طول {1} باشد";
+    public const string LengthMsg = "باید حداقل {2} و حداکثر {1} کاراکتر باشد";
     public const string RangeMsg = "باید عدد بین {1} و {2} باشد";
     public const string RegularExpressionMsg = "معتبر نیست";
-    public const string PasswordMsg = "باید شامل حرف انگلیسی و عدد باشد";
+    public const string PasswordMsg = "باید شامل حرف کوچک و بزرگ انگلیسی و عدد و کاراکتر خاص باشد";
     public const string CompareMsg = "{1} و {0} با هم مطابقت ندارند";
     public const string EmailAddressMsg = "ایمیل معتبر نیست";
 
