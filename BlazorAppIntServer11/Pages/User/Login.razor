@@ -1,19 +1,4 @@
 ﻿@page "/Login"
 <AppPageTitle Title="ورود" />
 
-<MudContainer MaxWidth="MaxWidth.Small" Class="mt-10">
-    <MudPaper Elevation="3" Class="pa-6">
-        <MudText Typo="Typo.h5" Align="Align.Center" Class="mb-6">
-            ورود
-        </MudText>
-        @if (Error == "1")
-        {
-            <MudAlert Severity="Severity.Error" Class="mb-4">
-                ایمیل یا رمز عبور صحیح نیست.
-            </MudAlert>
-        }
-        <EditForm OnValidSubmit="Submit" Enhance>
 
-        </EditForm>
-    </MudPaper>
-</MudContainer>

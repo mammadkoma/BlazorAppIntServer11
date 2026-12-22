@@ -1,86 +1,88 @@
 ﻿@inherits LayoutComponentBase
 
-<MudThemeProvider Theme="_theme" />
-<MudPopoverProvider />
-<MudDialogProvider />
-<MudSnackbarProvider />
+<MudRTLProvider RightToLeft="true">
+    <MudThemeProvider Theme="_theme" />
+    <MudPopoverProvider />
+    <MudDialogProvider />
+    <MudSnackbarProvider />
 
-<MudLayout Class="mt-8">
-    <MudAppBar Class="px-md-5">
-        @* دکمه همبرگری - موبایل *@
-        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Class="d-md-none" OnClick="() => _drawerOpen = !_drawerOpen" Style="margin-right:-7px" />
+    <MudLayout Class="mt-8">
+        <MudAppBar Class="px-md-5">
+            @* دکمه همبرگری - موبایل *@
+            <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Class="d-md-none" OnClick="() => _drawerOpen = !_drawerOpen" Style="margin-right:-7px" />
 
-        @* نام برند *@
-        <MudStack Row>
-            <MudIcon Icon="@Icons.Material.Filled.FaceRetouchingNatural" />
-            <MudText Typo="Typo.subtitle1">فروشگاه اینترنتی آس بیوتی</MudText>
-        </MudStack>
+            @* نام برند *@
+            <MudStack Row>
+                <MudIcon Icon="@Icons.Material.Filled.FaceRetouchingNatural" />
+                <MudText Typo="Typo.subtitle1">فروشگاه اینترنتی آس بیوتی</MudText>
+            </MudStack>
 
-        <MudSpacer />
+            <MudSpacer />
 
-        @* لینک‌ های سمت چپ - دسکتاپ *@
-        <div class="d-none d-md-flex gap-3">
-            <MudButton Href="/" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Home" Style="@(IsActive("/", true) ? Constants.ActiveStyle : Constants.ButtonPadding)">
-                صفحه اصلی
-            </MudButton>
-            <MudButton Href="/AboutUs" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Info" Style="@(IsActive("/AboutUs") ? Constants.ActiveStyle : Constants.ButtonPadding)">
-                درباره ما
-            </MudButton>
-            <MudButton Href="/ContactUs" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.ContactMail" Style="@(IsActive("/ContactUs") ? Constants.ActiveStyle : Constants.ButtonPadding)">
-                تماس با ما
-            </MudButton>
-            <AuthorizeView>
-                <NotAuthorized>
-                    <MudButton Href="/Register" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.PersonAdd" Style="@(IsActive("/Register") ? Constants.ActiveStyle : Constants.ButtonPadding)">
-                        ثبت نام
-                    </MudButton>
-                    <MudButton Href="/Login" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Login" Style="@(IsActive("/Login") ? Constants.ActiveStyle : Constants.ButtonPadding)">
-                        ورود
-                    </MudButton>
-                </NotAuthorized>
-                <Authorized Context="authState">
-                    <MudText Class="d-flex align-center">@authState.User.Identity?.Name</MudText>
-                    <form method="post" action="/auth/logout" class="d-inline">
-                        <AntiforgeryToken />
-                        <MudButton ButtonType="ButtonType.Submit" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Logout">
-                            خروج
+            @* لینک‌ های سمت چپ - دسکتاپ *@
+            <div class="d-none d-md-flex gap-1">
+                <MudButton Href="/" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Home" Style="@(IsActive("/", true) ? Constants.ActiveStyle : Constants.ButtonPadding)">
+                    صفحه اصلی
+                </MudButton>
+                <MudButton Href="/AboutUs" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Info" Style="@(IsActive("/AboutUs") ? Constants.ActiveStyle : Constants.ButtonPadding)">
+                    درباره ما
+                </MudButton>
+                <MudButton Href="/ContactUs" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.ContactMail" Style="@(IsActive("/ContactUs") ? Constants.ActiveStyle : Constants.ButtonPadding)">
+                    تماس با ما
+                </MudButton>
+                <AuthorizeView>
+                    <NotAuthorized>
+                        <MudButton Href="/Register" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.PersonAdd" Style="@(IsActive("/Register") ? Constants.ActiveStyle : Constants.ButtonPadding)">
+                            ثبت نام
                         </MudButton>
-                    </form>
-                </Authorized>
-            </AuthorizeView>
-            <MudButton Href="/Products" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Store" Style="@(IsActive("/Products") ? Constants.ActiveStyle : Constants.ButtonPadding)">
-                محصولات
-            </MudButton>
-        </div>
-    </MudAppBar>
+                        <MudButton Href="/Login" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Login" Style="@(IsActive("/Login") ? Constants.ActiveStyle : Constants.ButtonPadding)">
+                            ورود
+                        </MudButton>
+                    </NotAuthorized>
+                    <Authorized Context="authState">
+                        <MudText Class="d-flex align-center">@authState.User.Identity?.Name</MudText>
+                        <form method="post" action="/auth/logout" class="d-inline">
+                            <AntiforgeryToken />
+                            <MudButton ButtonType="ButtonType.Submit" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Logout">
+                                خروج
+                            </MudButton>
+                        </form>
+                    </Authorized>
+                </AuthorizeView>
+                <MudButton Href="/Products" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Store" Style="@(IsActive("/Products") ? Constants.ActiveStyle : Constants.ButtonPadding)">
+                    محصولات
+                </MudButton>
+            </div>
+        </MudAppBar>
 
-    @* منوی کشویی - موبایل *@
-    <MudDrawer @bind-Open="_drawerOpen" Anchor="Anchor.Right" Variant="DrawerVariant.Temporary" ClipMode="DrawerClipMode.Never">
-        <MudDrawerHeader Style="margin-right:-15px;margin-top:-8px">
-            <MudIconButton Icon="@Icons.Material.Filled.Close" OnClick="() => _drawerOpen = false" />
-        </MudDrawerHeader>
-        <MudNavMenu Class="ps-1">
-            <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">
-                صفحه اصلی
-            </MudNavLink>
-            <MudNavLink Href="/AboutUs" Icon="@Icons.Material.Filled.Info">
-                درباره ما
-            </MudNavLink>
-            <MudNavLink Href="/ContactUs" Icon="@Icons.Material.Filled.ContactMail">
-                تماس با ما
-            </MudNavLink>
-            <MudNavLink Href="/Products" Icon="@Icons.Material.Filled.Store">
-                محصولات
-            </MudNavLink>
-        </MudNavMenu>
-    </MudDrawer>
+        @* منوی کشویی - موبایل *@
+        <MudDrawer @bind-Open="_drawerOpen" Anchor="Anchor.Right" Variant="DrawerVariant.Temporary" ClipMode="DrawerClipMode.Never">
+            <MudDrawerHeader Style="margin-right:-15px;margin-top:-8px">
+                <MudIconButton Icon="@Icons.Material.Filled.Close" OnClick="() => _drawerOpen = false" />
+            </MudDrawerHeader>
+            <MudNavMenu Class="ps-1">
+                <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">
+                    صفحه اصلی
+                </MudNavLink>
+                <MudNavLink Href="/AboutUs" Icon="@Icons.Material.Filled.Info">
+                    درباره ما
+                </MudNavLink>
+                <MudNavLink Href="/ContactUs" Icon="@Icons.Material.Filled.ContactMail">
+                    تماس با ما
+                </MudNavLink>
+                <MudNavLink Href="/Products" Icon="@Icons.Material.Filled.Store">
+                    محصولات
+                </MudNavLink>
+            </MudNavMenu>
+        </MudDrawer>
 
-    <MudMainContent Class="px-md-6">
-        <MudContainer MaxWidth="MaxWidth.ExtraLarge">
-            @Body
-        </MudContainer>
-    </MudMainContent>
-</MudLayout>
+        <MudMainContent Class="px-md-6">
+            <MudContainer MaxWidth="MaxWidth.ExtraLarge">
+                @Body
+            </MudContainer>
+        </MudMainContent>
+    </MudLayout>
+</MudRTLProvider>
 
 @code {
     private bool _drawerOpen;
