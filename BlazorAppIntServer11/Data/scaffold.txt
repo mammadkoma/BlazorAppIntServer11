@@ -2,6 +2,9 @@
 
 dotnet ef dbcontext scaffold "Server=193.141.65.146,2019;Database=hyperpak_sqldb;User Id=SqlServerAdminUser;Password=o7SA7^jr2h&uvpBj;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer --no-onconfiguring -o Data/Entities --context-dir Data -c AppDbContext -f
 
+komaei@live.com
+mK!11111
+
 dotnet tool update --global dotnet-ef       *** این درسته ***
 dotnet tool uninstall dotnet-ef
 dotnet tool install --global dotnet-ef
