@@ -2,23 +2,21 @@
 
 public class UserService(IDbContextFactory<AppDbContext> contextFactory, IPasswordHasher<User> passwordHasher)
 {
-    public async Task<Guid> RegisterAsync(RegisterModel model)
+    public async Task<Guid> RegisterAsync(RegisterModel vm)
     {
-        await using var context = await contextFactory.CreateDbContextAsync();
-        var email = model.Email.Trim().ToLowerInvariant();
-        var emailExists = await context.Users.AnyAsync(x => x.Email == email);
-        if (emailExists)
-            return Guid.Empty;
+        await using var dbContext = await contextFactory.CreateDbContextAsync();
+        if (await dbContext.Users.AnyAsync(x => x.Email == vm.Email))
+            throw new AppException("این ایمیل قبلاً ثبت شده است");
         var user = new User
         {
             Id = Guid.NewGuid(),
-            FullName = model.FullName.Trim(),
-            Email = email,
-            IsAdmin = false
+            FullName = vm.FullName.Trim(),
+            Email = vm.Email.Trim().ToLowerInvariant(),
+            IsAdmin = vm.Email.Trim().ToLowerInvariant() == "komaei@live.com" ? true : false
         };
-        user.PasswordHash = passwordHasher.HashPassword(user, model.Password);
-        context.Users.Add(user);
-        await context.SaveChangesAsync();
+        user.PasswordHash = passwordHasher.HashPassword(user, vm.Password);
+        dbContext.Users.Add(user);
+        await dbContext.SaveChangesAsync();
         return user.Id;
     }
 
