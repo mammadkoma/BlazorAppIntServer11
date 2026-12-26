@@ -43,7 +43,7 @@
                     </NotAuthorized>
                     <Authorized Context="authState">
                         <MudText Class="d-flex align-center">@authState.User.Identity?.Name</MudText>
-                        <form method="post" action="/auth/logout" class="d-inline">
+                        <form method="post" action="/endpoint/logout" class="d-inline">
                             <AntiforgeryToken />
                             <MudButton ButtonType="ButtonType.Submit" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.Logout">
                                 خروج
