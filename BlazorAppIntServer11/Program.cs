@@ -1,25 +1,11 @@
 var builder = WebApplication.CreateBuilder(args);
 // Services to the container.
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
-builder.Services.AddDataBase(builder.Configuration.GetConnectionString("CS")!); // db
+builder.Services.AddDataBase(builder.Configuration.GetConnectionString("CS")!); // Db
 builder.Services.AddCascadingAuthenticationState();
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options =>
-    {
-        options.LoginPath = "/Login";
-        options.Cookie.HttpOnly = true;
-        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
-        options.Cookie.SameSite = SameSiteMode.Lax;
-        options.SlidingExpiration = true;
-    });
+builder.Services.AddCookieAuthentication(); // Authentication
 builder.Services.AddAuthorization();
-builder.Services.AddMudServices(config =>
-{
-    config.SnackbarConfiguration.PositionClass = Defaults.Classes.Position.BottomRight;
-    //config.SnackbarConfiguration.VisibleStateDuration = 5000;
-    config.SnackbarConfiguration.ShowTransitionDuration = 300;
-    config.SnackbarConfiguration.HideTransitionDuration = 300;
-});
+builder.Services.AddMudBlazor(); // MudBlazor
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>(); // Password Hasher
 builder.Services.RegisterServices(); // Services
 builder.Host.ConfigureHostOptions(options => options.ShutdownTimeout = TimeSpan.FromSeconds(30)); // Circuit
