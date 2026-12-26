@@ -4,6 +4,7 @@ global using BlazorAppIntServer11.Configs;
 global using BlazorAppIntServer11.Data;
 global using BlazorAppIntServer11.Data.Entities;
 global using BlazorAppIntServer11.Services;
+global using Microsoft.AspNetCore.Authentication;
 global using Microsoft.AspNetCore.Authentication.Cookies;
 global using Microsoft.AspNetCore.Components;
 global using Microsoft.AspNetCore.Components.Server.Circuits;

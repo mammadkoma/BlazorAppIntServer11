@@ -3,7 +3,7 @@
 public abstract class AppComponentBase : ComponentBase, IHandleEvent
 {
     [Inject]
-    protected AppExceptionService ExceptionService { get; set; } = null!;
+    protected AppExceptionHandlerService ExceptionService { get; set; } = null!;
 
     Task IHandleEvent.HandleEventAsync(EventCallbackWorkItem callback, object? arg)
     {

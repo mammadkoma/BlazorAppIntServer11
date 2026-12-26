@@ -1,6 +1,6 @@
 ﻿namespace BlazorAppIntServer11.Configs;
 
-public class AppExceptionService(ISnackbar snackbar, ILogger<AppExceptionService> logger)
+public class AppExceptionHandlerService(ISnackbar snackbar, ILogger<AppExceptionHandlerService> logger)
 {
     public void Handle(Exception exception)
     {

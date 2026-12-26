@@ -1,8 +1,10 @@
-﻿namespace BlazorAppIntServer11.Services;
+﻿using System.Security.Claims;
+
+namespace BlazorAppIntServer11.Services;
 
 public class UserService(IDbContextFactory<AppDbContext> contextFactory, IPasswordHasher<User> passwordHasher)
 {
-    public async Task<Guid> RegisterAsync(RegisterModel vm)
+    public async Task<Guid> Register(RegisterModel vm)
     {
         await using var dbContext = await contextFactory.CreateDbContextAsync();
         if (await dbContext.Users.AnyAsync(x => x.Email == vm.Email))
@@ -20,18 +22,29 @@ public class UserService(IDbContextFactory<AppDbContext> contextFactory, IPasswo
         return user.Id;
     }
 
-    public async Task<User?> AuthenticateAsync(string email, string password)
+    public async Task<ClaimsPrincipal> Login(LoginModel vm)
     {
-        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrEmpty(password))
-            return null;
-
-        await using var context = await contextFactory.CreateDbContextAsync();
-        var normalizedEmail = email.Trim().ToLowerInvariant();
-        var user = await context.Users.SingleOrDefaultAsync(x => x.Email == normalizedEmail);
+        await using var dbContext = await contextFactory.CreateDbContextAsync();
+        var user = await dbContext.Users.FirstOrDefaultAsync(x => x.Email == vm.Email.Trim().ToLower());
         if (user is null)
-            return null;
-
-        var result = passwordHasher.VerifyHashedPassword(user, user.PasswordHash, password);
-        return result == PasswordVerificationResult.Failed ? null : user;
+            throw new AppException("ایمیل یا رمز عبور اشتباه است");
+        var passwordVerificationResult = passwordHasher.VerifyHashedPassword(user, user.PasswordHash, vm.Password);
+        if (passwordVerificationResult == PasswordVerificationResult.Failed)
+            throw new AppException("ایمیل یا رمز عبور اشتباه است");
+        if (passwordVerificationResult == PasswordVerificationResult.SuccessRehashNeeded)
+        {
+            user.PasswordHash = passwordHasher.HashPassword(user, vm.Password);
+            await dbContext.SaveChangesAsync();
+        }
+        var claims = new List<Claim>
+        {
+            new(Constants.UserIdClaim, user.Id.ToString()),
+            new(Constants.FullNameClaim, user.FullName),
+            new(Constants.EmailClaim, user.Email),
+            new(Constants.RoleClaim, user.IsAdmin ? Constants.AdminRole : Constants.UserRole)
+        };
+        var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme, Constants.FullNameClaim, Constants.RoleClaim);
+        var principal = new ClaimsPrincipal(identity);
+        return principal;
     }
 }

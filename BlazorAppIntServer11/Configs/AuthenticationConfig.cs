@@ -12,6 +12,9 @@ public static class AuthenticationConfig
                 options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
                 options.Cookie.SameSite = SameSiteMode.Lax;
                 options.SlidingExpiration = true;
+                options.ExpireTimeSpan = TimeSpan.FromDays(2);
+                options.Cookie.Name = "BlazorAppIntServer11.Cookie.Name";
+                options.AccessDeniedPath = "/AccessDenied";
             });
         return serviceCollection;
     }

@@ -19,8 +19,9 @@ public class Constants
     public const string SuperAdminRole = "sa";
 
     // Claims
-    public const string UserTokenIdClaim = "i";
-    public const string UserIdClaim = "ui";
+    public const string UserIdClaim = "u";
+    public const string FullNameClaim = "f";
+    public const string EmailClaim = "e";
     public const string RoleClaim = "r";
 
     public const string ActiveStyle = "color:#32eb32;padding-right:15px;padding-left:12px";

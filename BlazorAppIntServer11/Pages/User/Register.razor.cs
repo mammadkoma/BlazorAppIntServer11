@@ -11,7 +11,7 @@ public partial class Register(UserService userService)
 
     private async Task Submit()
     {
-        var result = await userService.RegisterAsync(vm);
+        var result = await userService.Register(vm);
         snackbar.Add("ثبت نام با موفقیت انجام شد", Severity.Success);
         navigationManager.NavigateTo("/Login");
     }

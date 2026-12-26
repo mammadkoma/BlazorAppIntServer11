@@ -1,4 +1,40 @@
 ﻿@page "/Login"
+
 <AppPageTitle Title="ورود" />
 
+<MudStack Justify="Justify.Center" Style="min-height:70vh">
+    <MudContainer MaxWidth="MaxWidth.Small">
+        <MudPaper Elevation="3" Class="pa-10">
+            <MudText Typo="Typo.h6" Align="Align.Center" Class="mb-6" Color="Color.Primary">
+                ورود
+            </MudText>
+            <form method="post" action="/auth/login">
+                <AntiforgeryToken />
+                <MudStack>
+                    <MudTextField T="string" Label="ایمیل"
+                                  InputType="InputType.Email"
+                                  Variant="Variant.Outlined"
+                                  Name="Email"
+                                  AutoFocus
+                                  Required
+                                  dir="ltr" />
+                    <MudTextField T="string" Label="رمز عبور"
+                                  InputType="InputType.Password"
+                                  Variant="Variant.Outlined"
+                                  Name="Password"
+                                  Required
+                                  dir="ltr" />
+                    <SubmitBtn />
+                    <MudText Typo="Typo.body2" Align="Align.Center">
+                        حساب کاربری ندارید؟
+                        <MudLink Href="/Register">ثبت نام کنید</MudLink>
+                    </MudText>
+                </MudStack>
+            </form>
+        </MudPaper>
+    </MudContainer>
+</MudStack>
 
+@code {
+
+}
