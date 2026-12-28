@@ -1,5 +1,4 @@
 ﻿@page "/Login"
-
 <AppPageTitle Title="ورود" />
 
 <MudStack Justify="Justify.Center" Style="min-height:70vh">
@@ -11,30 +10,22 @@
             <form method="post" action="/endpoint/login">
                 <AntiforgeryToken />
                 <MudStack>
-                    <MudTextField T="string" Label="ایمیل"
-                                  InputType="InputType.Email"
-                                  Variant="Variant.Outlined"
-                                  Name="Email"
-                                  AutoFocus
-                                  Required
-                                  dir="ltr" />
-                    <MudTextField T="string" Label="رمز عبور"
-                                  InputType="InputType.Password"
-                                  Variant="Variant.Outlined"
-                                  Name="Password"
-                                  Required
-                                  dir="ltr" />
+                    <MudTextField T="string" Label="ایمیل" InputType="InputType.Email" Variant="Variant.Outlined" Name="Email" AutoFocus Required dir="ltr" />
+                    <MudTextField T="string" Label="رمز عبور" InputType="@(_passwordVisible ? InputType.Text : InputType.Password)" Adornment="Adornment.Start" AdornmentIcon="@(_passwordVisible ? Icons.Material.Filled.VisibilityOff : Icons.Material.Filled.Visibility)" OnAdornmentClick="TogglePasswordVisibility" Variant="Variant.Outlined" Name="Password" Required dir="ltr" Style="padding-left:16px" />
                     <SubmitBtn />
-                    <MudText Typo="Typo.body2" Align="Align.Center">
-                        حساب کاربری ندارید؟
-                        <MudLink Href="/Register">ثبت نام کنید</MudLink>
-                    </MudText>
                 </MudStack>
             </form>
         </MudPaper>
     </MudContainer>
 </MudStack>
+<MudStack AlignItems="AlignItems.Center">
+    <MudText Align="Align.Center" Class="mt-5">
+        حساب کاربری ندارید؟
+    </MudText>
+    <MudButton Href="/Register" Variant="Variant.Filled" Class="ml-2" Style="width:120px">ثبت نام کنید</MudButton>
+</MudStack>
 
 @code {
-
+    private bool _passwordVisible;
+    private void TogglePasswordVisibility() => _passwordVisible = !_passwordVisible;
 }

@@ -9,6 +9,12 @@ public partial class Register(UserService userService)
     //    vm ??= new RegisterModel();
     //}
 
+    private bool _passwordVisible;
+    private void TogglePasswordVisibility() => _passwordVisible = !_passwordVisible;
+
+    private bool _passwordVisible2;
+    private void TogglePasswordVisibility2() => _passwordVisible2 = !_passwordVisible2;
+
     private async Task Submit()
     {
         var result = await userService.Register(vm);

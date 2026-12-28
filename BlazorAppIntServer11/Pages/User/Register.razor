@@ -12,11 +12,17 @@
                 <MudStack>
                     <MudTextField Label="نام و نام خانوادگی" @bind-Value="vm.FullName" For="@(() => vm.FullName)" Variant="Variant.Outlined" AutoFocus />
                     <MudTextField Label="ایمیل" @bind-Value="vm.Email" For="() => vm.Email" Variant="Variant.Outlined" dir="ltr" />
-                    <MudTextField Label="رمز عبور" @bind-Value="vm.Password" For="@(() => vm.Password)" InputType="InputType.Password" Variant="Variant.Outlined" dir="ltr" />
-                    <MudTextField Label="تکرار رمز عبور" @bind-Value="vm.ConfirmPassword" For="@(() => vm.ConfirmPassword)" InputType="InputType.Password" Variant="Variant.Outlined" dir="ltr" />
+                    <MudTextField Label="رمز عبور" @bind-Value="vm.Password" For="@(() => vm.Password)" InputType="@(_passwordVisible ? InputType.Text : InputType.Password)" Adornment="Adornment.Start" AdornmentIcon="@(_passwordVisible ? Icons.Material.Filled.VisibilityOff : Icons.Material.Filled.Visibility)" OnAdornmentClick="TogglePasswordVisibility" Variant="Variant.Outlined" Name="Password" Required dir="ltr" Style="padding-left:16px" />
+                    <MudTextField Label="تکرار رمز عبور" @bind-Value="vm.ConfirmPassword" For="@(() => vm.ConfirmPassword)" InputType="@(_passwordVisible2 ? InputType.Text : InputType.Password)" Adornment="Adornment.Start" AdornmentIcon="@(_passwordVisible2 ? Icons.Material.Filled.VisibilityOff : Icons.Material.Filled.Visibility)" OnAdornmentClick="TogglePasswordVisibility2" Variant="Variant.Outlined" Name="Password" Required dir="ltr" Style="padding-left:16px" />
                     <SubmitBtn />
                 </MudStack>
             </EditForm>
         </MudPaper>
     </MudContainer>
+</MudStack>
+<MudStack AlignItems="AlignItems.Center">
+    <MudText Align="Align.Center" Class="mt-5">
+        حساب کاربری دارید؟
+    </MudText>
+    <MudButton Href="/Login" Variant="Variant.Filled" Class="ml-2" Style="width:110px">وارد شوید</MudButton>
 </MudStack>
