@@ -2,7 +2,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Services to the container.
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddDataBase(builder.Configuration.GetConnectionString("CS")!); // DB
-builder.Services.AddCookieAuthentication(); // Authentication
+builder.Services.AddCookieAuthentication(); // Cookie Authentication
 builder.Services.AddAuthorization(); // Authorization
 builder.Services.AddAntiforgery(); // Anti forgery
 builder.Services.AddCascadingAuthenticationState(); // Cascading Authentication State
