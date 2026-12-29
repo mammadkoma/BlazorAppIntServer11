@@ -11,7 +11,7 @@
                 <AntiforgeryToken />
                 <MudStack>
                     <MudTextField T="string" Label="ایمیل" InputType="InputType.Email" Variant="Variant.Outlined" Name="Email" AutoFocus Required dir="ltr" />
-                    <MudTextField T="string" Label="رمز عبور" InputType="@(_passwordVisible ? InputType.Text : InputType.Password)" Adornment="Adornment.Start" AdornmentIcon="@(_passwordVisible ? Icons.Material.Filled.VisibilityOff : Icons.Material.Filled.Visibility)" OnAdornmentClick="TogglePasswordVisibility" Variant="Variant.Outlined" Name="Password" Required dir="ltr" Style="padding-left:16px" />
+                    <MudTextField T="string" Label="رمز عبور" InputType="@(_passwordVisible ? InputType.Text : InputType.Password)" Adornment="Adornment.Start" AdornmentIcon="@(_passwordVisible ? Icons.Material.Filled.VisibilityOff : Icons.Material.Filled.Visibility)" OnAdornmentClick="TogglePasswordVisibility" Variant="Variant.Outlined" Name="Password" Required dir="ltr" Style="padding-left:14px" />
                     <SubmitBtn />
                 </MudStack>
             </form>
